@@ -1,3 +1,4 @@
+import { API_URL } from '../api';
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -13,7 +14,7 @@ export interface MesaRequest {
 @Injectable({ providedIn: 'root' })
 export class MesaService {
   private http = inject(HttpClient);
-  private url = 'http://localhost:8081/api/mesas';
+  private url = `${API_URL}/api/mesas`;
 
   listar(): Observable<Mesa[]> {
     return this.http.get<Mesa[]>(this.url);

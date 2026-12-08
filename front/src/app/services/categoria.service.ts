@@ -1,3 +1,4 @@
+import { API_URL } from '../api';
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -6,7 +7,7 @@ import { Categoria } from '../models/categoria';
 @Injectable({ providedIn: 'root' })
 export class CategoriaService {
     private http = inject(HttpClient);
-    private url = 'http://localhost:8081/api/categorias';
+    private url = `${API_URL}/api/categorias`;
 
     listar(): Observable<Categoria[]> {
         return this.http.get<Categoria[]>(this.url);

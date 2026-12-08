@@ -1,3 +1,4 @@
+import { API_URL } from '../api';
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -20,7 +21,7 @@ export interface LocalRequest {
 @Injectable({ providedIn: 'root' })
 export class LocalService {
   private http = inject(HttpClient);
-  private url = 'http://localhost:8081/api/locales';
+  private url = `${API_URL}/api/locales`;
 
   listar(): Observable<Local[]> {
     return this.http.get<Local[]>(this.url);
