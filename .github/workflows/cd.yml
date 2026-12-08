@@ -3,9 +3,11 @@ name: CD Producción
 on:
   push:
     branches: [ "main" ]
+  workflow_dispatch:
 
 jobs:
-  package:
+  cd-backend:
+    name: CD Backend to Render
     runs-on: ubuntu-latest
     steps:
       - name: Clonar repositorio
@@ -19,31 +21,40 @@ jobs:
           cache: maven
           cache-dependency-path: backend/pom.xml
 
-      - name: Empaquetar backend (JAR)
+      - name: Verificar que el backend compila
         working-directory: backend
         run: mvn -B -DskipTests package
+
+      - name: Disparar despliegue en Render (Deploy Hook)
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          curl -fsS -X POST "$RENDER_DEPLOY_HOOK_URL"
+          echo "Despliegue solicitado a Render"
+
+  cd-frontend:
+    name: CD Frontend to Vercel
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
 
       - name: Instalar Node 22
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: npm
-          cache-dependency-path: front/package-lock.json
 
-      - name: Construir frontend
-        working-directory: front
-        run: |
-          npm ci
-          npx ng build --configuration production
+      - name: Instalar Vercel CLI
+        run: npm install --global vercel@latest
 
-      - name: Publicar artefacto backend
-        uses: actions/upload-artifact@v4
-        with:
-          name: mikhuy-backend-jar
-          path: backend/target/*.jar
+      - name: Traer configuracion del proyecto
+        run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
 
-      - name: Publicar artefacto frontend
-        uses: actions/upload-artifact@v4
-        with:
-          name: mikhuy-frontend-dist
-          path: front/dist/saboriq-frontend
+      - name: Construir
+        run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Desplegar en Vercel
+        run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
