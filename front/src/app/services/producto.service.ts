@@ -1,3 +1,4 @@
+import { API_URL } from '../api';
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -15,7 +16,7 @@ export interface ProductoRequest {
 @Injectable({ providedIn: 'root' })
 export class ProductoService {
   private http = inject(HttpClient);
-  private url = 'http://localhost:8081/api/productos';
+  private url = `${API_URL}/api/productos`;
 
   listar(): Observable<Producto[]> {
     return this.http.get<Producto[]>(this.url);

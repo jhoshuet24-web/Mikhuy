@@ -1,3 +1,4 @@
+import { API_URL } from '../api';
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -12,7 +13,7 @@ export interface MarcaRequest {
 @Injectable({ providedIn: 'root' })
 export class MarcaService {
   private http = inject(HttpClient);
-  private url = 'http://localhost:8081/api/marcas';
+  private url = `${API_URL}/api/marcas`;
 
   listar(): Observable<Marca[]> {
     return this.http.get<Marca[]>(this.url);
