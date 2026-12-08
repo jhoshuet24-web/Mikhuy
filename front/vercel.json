@@ -1,4 +1,5 @@
 {
+  "git": { "deploymentEnabled": false },
   "outputDirectory": "dist/saboriq-frontend/browser",
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }
