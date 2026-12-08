@@ -1,3 +1,4 @@
+import { API_URL } from '../api';
 import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -7,7 +8,7 @@ import { Producto } from '../models/producto';
 @Injectable({ providedIn: 'root' })
 export class PedidoService {
   private http = inject(HttpClient);
-  private url = 'http://localhost:8081/api/pedidos';
+  private url = `${API_URL}/api/pedidos`;
   carrito = signal<{ producto: Producto; cantidad: number }[]>([]);
   localIdCarrito = signal<number | null>(null);
   agregarAlCarrito(producto: Producto, localId: number) {

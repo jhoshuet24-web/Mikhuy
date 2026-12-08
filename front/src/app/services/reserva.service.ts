@@ -1,3 +1,4 @@
+import { API_URL } from '../api';
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -12,7 +13,7 @@ export interface ReservaRequest {
 @Injectable({ providedIn: 'root' })
 export class ReservaService {
   private http = inject(HttpClient);
-  private url = 'http://localhost:8081/api/reservas';
+  private url = `${API_URL}/api/reservas`;
 
   crear(datos: ReservaRequest): Observable<Reserva> {
     return this.http.post<Reserva>(this.url, datos);

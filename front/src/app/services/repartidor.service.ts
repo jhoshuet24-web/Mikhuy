@@ -1,3 +1,4 @@
+import { API_URL } from '../api';
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -14,7 +15,7 @@ export interface RepartidorRequest {
 @Injectable({ providedIn: 'root' })
 export class RepartidorService {
   private http = inject(HttpClient);
-  private url = 'http://localhost:8081/api/repartidores';
+  private url = `${API_URL}/api/repartidores`;
 
   listar(): Observable<Repartidor[]> {
     return this.http.get<Repartidor[]>(this.url);

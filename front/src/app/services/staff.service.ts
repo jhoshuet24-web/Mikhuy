@@ -1,3 +1,4 @@
+import { API_URL } from '../api';
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -21,7 +22,7 @@ export interface StaffUpdateRequest {
 @Injectable({ providedIn: 'root' })
 export class StaffService {
   private http = inject(HttpClient);
-  private url = 'http://localhost:8081/api/usuarios/staff';
+  private url = `${API_URL}/api/usuarios/staff`;
 
   listar(): Observable<Staff[]> {
     return this.http.get<Staff[]>(this.url);
@@ -37,25 +38,25 @@ export class StaffService {
   }
 
   miLocal(): Observable<MiLocal> {
-    return this.http.get<MiLocal>('http://localhost:8081/api/staff/mi-local');
+    return this.http.get<MiLocal>(`${API_URL}/api/staff/mi-local`);
   }
   misReservas(): Observable<Reserva[]> {
-    return this.http.get<Reserva[]>('http://localhost:8081/api/staff/mis-reservas');
+    return this.http.get<Reserva[]>(`${API_URL}/api/staff/mis-reservas`);
   }
   listarReservas(): Observable<Reserva[]> {
-    return this.http.get<Reserva[]>('http://localhost:8081/api/staff/reservas');
+    return this.http.get<Reserva[]>(`${API_URL}/api/staff/reservas`);
   }
   completarReserva(id: number): Observable<Reserva> {
-    return this.http.put<Reserva>(`http://localhost:8081/api/staff/reservas/${id}/completar`, {});
+    return this.http.put<Reserva>(`${API_URL}/api/staff/reservas/${id}/completar`, {});
   }
   marcarNoShow(id: number): Observable<Reserva> {
-    return this.http.put<Reserva>(`http://localhost:8081/api/staff/reservas/${id}/no-show`, {});
+    return this.http.put<Reserva>(`${API_URL}/api/staff/reservas/${id}/no-show`, {});
   }
   listarPedidos(): Observable<PedidoResponse[]> {
-    return this.http.get<PedidoResponse[]>('http://localhost:8081/api/staff/pedidos');
+    return this.http.get<PedidoResponse[]>(`${API_URL}/api/staff/pedidos`);
   }
 
   cambiarEstadoPedido(id: number, estado: string): Observable<PedidoResponse> {
-    return this.http.put<PedidoResponse>(`http://localhost:8081/api/staff/pedidos/${id}/estado?estado=${estado}`, {});
+    return this.http.put<PedidoResponse>(`${API_URL}/api/staff/pedidos/${id}/estado?estado=${estado}`, {});
   }
 }
